@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "windows-agent-notifier": {
+      "command": ".\\.venv\\Scripts\\agent-notifier-mcp",
+      "args": [],
+      "env": {}
+    }
+  }
+}
+

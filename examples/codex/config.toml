@@ -1,0 +1,4 @@
+[mcp_servers.windows_agent_notifier]
+command = ".\\.venv\\Scripts\\agent-notifier-mcp"
+args = []
+

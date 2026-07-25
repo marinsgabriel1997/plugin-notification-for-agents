@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "windows_agent_notifier": {
+      "command": "python",
+      "args": [
+        "-m",
+        "agent_notifier.mcp_server"
+      ]
+    }
+  }
+}

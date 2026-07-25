@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".\\.venv\\Scripts\\agent-notify --title \"Claude Code needs you\" --message \"Claude Code is waiting for input.\" --sound alarm --repeat 2"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".\\.venv\\Scripts\\agent-notify --title \"Claude Code finished\" --message \"The task has stopped.\" --sound default"
+          }
+        ]
+      }
+    ]
+  }
+}
+

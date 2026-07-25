@@ -1,0 +1,32 @@
+{
+  "name": "windows-agent-notifier",
+  "version": "0.1.0",
+  "description": "Notify the user on Windows when Codex needs attention or finishes work.",
+  "author": {
+    "name": "Gabriel"
+  },
+  "keywords": [
+    "windows",
+    "notifications",
+    "mcp",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Windows Agent Notifier",
+    "shortDescription": "Windows alerts for agent handoffs.",
+    "longDescription": "Adds an MCP notification tool and guidance for Codex to alert you when work finishes or needs user input.",
+    "developerName": "Gabriel",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Notify me when this task finishes.",
+      "Alert me whenever you need input."
+    ],
+    "brandColor": "#2563EB"
+  }
+}
+
