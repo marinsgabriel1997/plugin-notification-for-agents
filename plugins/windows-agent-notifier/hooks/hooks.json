@@ -1,0 +1,39 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "request_user_input|AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}\\scripts\\notify.ps1\" -Title \"Agent needs input\" -Message \"The coding agent is waiting for your answer.\" -Sound default -Repeat 1",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}\\scripts\\notify.ps1\" -Title \"Agent needs permission\" -Message \"A coding agent is waiting for your approval.\" -Sound default -Repeat 1",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}\\scripts\\notify.ps1\" -Title \"Agent finished\" -Message \"The coding agent finished its turn.\" -Sound default -Repeat 1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

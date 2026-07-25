@@ -1,24 +1,21 @@
 ---
 name: agent-notifier
-description: Use when a Codex task should notify the user on Windows after finishing, when blocked, or when user input is required.
+description: Explains the automatic Windows alerts emitted when an agent finishes a turn or needs user attention.
 ---
 
 # Agent Notifier
 
-Use the `windows_agent_notifier.notify_user` MCP tool when user attention is useful.
+This plugin installs lifecycle hooks that notify the user automatically.
 
-Call it when:
+The hooks play:
 
-- You need the user's answer, approval, or clarification before continuing.
-- You are blocked and cannot make meaningful progress.
-- You finish a task that took meaningful time or involved multiple steps.
+- An alarm when a permission request needs the user's attention.
+- The completion fanfare before an interactive question is shown.
+- A short, low brass-like marching fanfare when the main agent finishes a turn,
+  including turns that end with a question for the user.
 
-Keep notification text short:
+Do not call a separate notification tool at the end of a turn. The `Stop` hook
+handles that automatically.
 
-- `title`: include `Codex` and the reason, such as `Codex needs input` or `Codex finished`.
-- `message`: one sentence with the action the user should take.
-- `sound`: use `alarm` for input/blockers and `default` for completion.
-- `repeat`: use `2` for input/blockers and `1` for completion.
-
-Do not notify repeatedly for the same unchanged blocker.
-
+On non-Windows systems, the bundled script exits without changing agent
+behavior.

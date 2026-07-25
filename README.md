@@ -1,56 +1,83 @@
-# MCP Notification for Agents
+# Windows Agent Notifier
 
-Local MCP server and CLI that lets Claude Code and Codex notify you on Windows when an agent finishes, pauses, or needs a decision.
+Installable plugin that plays a Windows sound when Claude Code or Codex finishes
+a turn or needs permission.
 
-## Architecture
+The plugin bundles:
 
-- `agent_notifier.notifier`: Windows alert implementation. It uses Python's built-in `winsound` for audio and can optionally open a non-blocking Windows popup.
-- `agent-notify`: command-line entry point for direct hooks and manual tests.
-- `agent-notifier-mcp`: MCP stdio server exposing the `notify_user` tool.
-- `plugins/windows-agent-notifier`: Codex plugin draft that bundles the MCP server plus reusable instructions.
+- lifecycle hooks for automatic alerts;
+- a shared skill that explains the notification behavior;
+- a self-contained PowerShell notifier;
+- manifests for both Claude Code and Codex.
 
-The MCP server is the shared action surface. Claude Code can use it directly as an MCP server or from hooks. Codex can use it through MCP configuration and, later, as a local plugin.
+No MCP server, Python environment, or per-project configuration is required for
+the plugin.
 
-## Install for Development
+## Install for Claude Code
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -e .
-```
-
-Test the local notifier:
+Run from this repository:
 
 ```powershell
-.\.venv\Scripts\agent-notify --title "Agent done" --message "Claude Code or Codex needs you." --sound alarm --repeat 2 --popup
+.\scripts\install-claude-code.ps1
 ```
 
-Run the MCP server manually:
+Equivalent commands:
 
 ```powershell
-.\.venv\Scripts\agent-notifier-mcp
+claude plugin marketplace add . --scope user
+claude plugin install windows-agent-notifier@agent-notifier-local --scope user
 ```
 
-## Claude Code
+The user scope makes the plugin available in every project. Start a new Claude
+Code session or run `/reload-plugins` after installation.
 
-Claude Code supports local stdio MCP servers and lifecycle hooks. The practical setup is:
+## Install for Codex
 
-1. Add this MCP server to the project or user scope.
-2. Add hooks for deterministic moments such as `Stop` and `Notification`.
-3. Add guidance in `CLAUDE.md` telling Claude when to call `notify_user` during normal reasoning.
+Run from this repository:
 
-See [examples/claude-code/.mcp.json](examples/claude-code/.mcp.json), [examples/claude-code/settings.json](examples/claude-code/settings.json), and [examples/claude-code/CLAUDE.md](examples/claude-code/CLAUDE.md).
+```powershell
+.\scripts\install-codex.ps1
+```
 
-## Codex
+Equivalent commands:
 
-Codex can use MCP servers from config, and plugins are the right packaging layer when you want reusable instructions plus tools. This repo keeps both:
+```powershell
+codex plugin marketplace add .
+codex plugin add windows-agent-notifier@personal
+```
 
-- [examples/codex/config.toml](examples/codex/config.toml) shows direct MCP configuration.
-- [plugins/windows-agent-notifier](plugins/windows-agent-notifier) is a local plugin draft.
+Codex asks you to review and trust plugin hooks before running them. Start a new
+task after installation so the plugin and skill are loaded.
 
-The important limitation is behavioral: MCP exposes the notification tool, but the agent still needs durable instructions to call it at the right moments. The plugin skill supplies those instructions for Codex.
+## Behavior
 
-## Next Work
+- `PreToolUse`: plays the completion fanfare before Codex `request_user_input`
+  or Claude Code `AskUserQuestion` displays an interactive question.
+- `PermissionRequest`: plays the alarm twice.
+- `Stop`: plays a short, low brass-like marching fanfare once.
 
-- Add a first-class Windows toast backend instead of the current sound/popup MVP.
-- Validate the Codex plugin with the local plugin validator.
-- Add Claude Code plugin packaging once the exact plugin manifest target is chosen.
+The `Stop` event also covers turns that end with a question, so the user receives
+an alert when the agent is waiting for an answer.
+
+Optional environment variables:
+
+- `AGENT_NOTIFY_DISABLED=1`: disable all sounds.
+- `AGENT_NOTIFY_SOUND=default|beep|alarm|none`: override the sound.
+- `AGENT_NOTIFY_REPEAT=1..10`: override repetition count.
+- `AGENT_NOTIFY_POPUP=1`: also open a Windows message box.
+
+## Manual Test
+
+```powershell
+.\plugins\windows-agent-notifier\scripts\notify.ps1 `
+  -Title "Notifier test" `
+  -Message "The plugin is working." `
+  -Sound alarm `
+  -Repeat 2
+```
+
+Official references:
+
+- [Claude Code plugins](https://code.claude.com/docs/en/plugins)
+- [Claude Code plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)
+- [Codex plugins](https://developers.openai.com/plugins/)

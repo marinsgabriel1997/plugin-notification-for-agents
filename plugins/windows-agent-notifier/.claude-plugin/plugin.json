@@ -1,0 +1,15 @@
+{
+  "name": "windows-agent-notifier",
+  "displayName": "Windows Agent Notifier",
+  "version": "0.2.0+codex.20260725160659",
+  "description": "Play Windows alerts automatically when Claude Code or Codex needs attention or finishes a turn.",
+  "author": {
+    "name": "Gabriel"
+  },
+  "keywords": [
+    "windows",
+    "notifications",
+    "claude-code",
+    "hooks"
+  ]
+}

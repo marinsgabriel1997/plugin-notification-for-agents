@@ -1,22 +1,21 @@
 {
   "name": "windows-agent-notifier",
-  "version": "0.1.0",
-  "description": "Notify the user on Windows when Codex needs attention or finishes work.",
+  "version": "0.2.0+codex.20260725160659",
+  "description": "Play Windows alerts automatically when Codex or Claude Code needs attention or finishes a turn.",
   "author": {
     "name": "Gabriel"
   },
   "keywords": [
     "windows",
     "notifications",
-    "mcp",
-    "codex"
+    "codex",
+    "hooks"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Windows Agent Notifier",
-    "shortDescription": "Windows alerts for agent handoffs.",
-    "longDescription": "Adds an MCP notification tool and guidance for Codex to alert you when work finishes or needs user input.",
+    "shortDescription": "Automatic Windows alerts for Codex and Claude Code.",
+    "longDescription": "Adds lifecycle hooks and guidance that play a Windows alert when Codex or Claude Code finishes a turn or requests permission.",
     "developerName": "Gabriel",
     "category": "Productivity",
     "capabilities": [
@@ -29,4 +28,3 @@
     "brandColor": "#2563EB"
   }
 }
-
