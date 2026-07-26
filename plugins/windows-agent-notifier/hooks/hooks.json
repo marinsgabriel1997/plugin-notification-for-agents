@@ -14,7 +14,7 @@
     ],
     "PermissionRequest": [
       {
-        "matcher": "*",
+        "matcher": "^(?!AskUserQuestion$|request_user_input$).*$",
         "hooks": [
           {
             "type": "command",

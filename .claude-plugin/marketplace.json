@@ -9,7 +9,7 @@
       "name": "windows-agent-notifier",
       "source": "./plugins/windows-agent-notifier",
       "description": "Automatic Windows sounds when Claude Code or Codex needs attention or finishes.",
-      "version": "0.2.0+codex.20260725160659",
+      "version": "0.3.4",
       "category": "Productivity",
       "tags": [
         "windows",

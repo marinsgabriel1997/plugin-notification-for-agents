@@ -59,10 +59,26 @@ task after installation so the plugin and skill are loaded.
 The `Stop` event also covers turns that end with a question, so the user receives
 an alert when the agent is waiting for an answer.
 
+### Choosing a sound
+
+Four sounds are available: `default` (fanfare), `beep`, `alarm`, and `silent`
+(no audio — raises a Windows toast with the event's title and message instead).
+
+```powershell
+.\plugins\windows-agent-notifier\scripts\set-sound.ps1 -Sound beep
+```
+
+This persists the choice per-user (`HKCU\Environment`) without editing any hook
+or plugin file, and takes effect immediately, even in already-running agent
+sessions. You can also just tell Claude Code or Codex what you want ("only
+beep for now", "no sound, I disabled the app's native alerts") — the bundled
+skill instructs the agent to run `set-sound.ps1` for you.
+
 Optional environment variables:
 
 - `AGENT_NOTIFY_DISABLED=1`: disable all sounds.
-- `AGENT_NOTIFY_SOUND=default|beep|alarm|none`: override the sound.
+- `AGENT_NOTIFY_SOUND=default|beep|alarm|silent`: override the sound for the
+  current process (lower priority than the persisted choice above).
 - `AGENT_NOTIFY_REPEAT=1..10`: override repetition count.
 - `AGENT_NOTIFY_POPUP=1`: also open a Windows message box.
 
